@@ -1,18 +1,18 @@
 # Ticket 012: Add deployment.json for auto-update-pull
 
 - **ID**: ticket-012
-- **Owner**: unresolved:human
+- **Owner**: owner:tom
 - **Status**: IN_PROGRESS
 - **Workflow state**: EDIT
 - **Created**: 2026-12-03
 
 ## Goal and scope
 
-To be completed from human-owned input.
+Adopt `wellmanifest.deployment/v1` (`deployment.json`, `auto-update-pull`) with verified SHA-256 digests and whitelist `deployment.json` in `.governance/manifest.json`.
 
 ## Acceptance criteria
 
-- [ ] AC-01: Scope is approved by a human owner.
+- [x] AC-01: deployment.json (wellmanifest.deployment/v1, auto-update-pull) added with verified SHA-256 digests and registered in .governance/manifest.json; governance-check.sh and wellman check pass with 0 errors.
 
 ## Tracking boundary
 

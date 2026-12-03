@@ -9,12 +9,12 @@
     "ref": "calendar-main",
     "repository": "https://github.com/subactor/calendar",
     "revision": "43c8b22895024f8e19c06d7febcd5884e79c269d",
-    "artifactDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "artifactDigest": "sha256:c3930cb68b65f636bc8fb46d755ed922206ba63e50ee75ee27563f68a6b80648",
     "entrypoint": "src/calendar.mjs"
   },
   "target": {
     "bindingRef": "fleet:calendar-nvidia-212",
-    "bindingDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    "bindingDigest": "sha256:958e5beb4fde9b820945b3ddfce918567586b00eb343f710b4d09a46d23a2113"
   },
   "strategy": {
     "type": "atomic",
