@@ -1,0 +1,139 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "subactor-calendar",
+  "version": "1.0.0",
+  "repository": "https://github.com/subactor/calendar",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "validate_calendar_schedule",
+      "uri": "proc://subactor-calendar/validate-schedule/v1",
+      "description": "Validate a cron or interval schedule declaration including timezone, range, and cost/grace policy bounds.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/calendar.mjs:validateSchedule",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schedule"
+        ],
+        "properties": {
+          "schedule": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "id": "compute_calendar_occurrence_key",
+      "uri": "proc://subactor-calendar/compute-occurrence-key/v1",
+      "description": "Compute a deterministic SHA-256 occurrence key for a schedule identifier and scheduled instant.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/calendar.mjs:occurrenceKey",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scheduleId",
+          "scheduledFor"
+        ],
+        "properties": {
+          "scheduleId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scheduledFor": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "list_calendar_due_occurrences",
+      "uri": "proc://subactor-calendar/list-due-occurrences/v1",
+      "description": "Compute frozen due occurrences for a validated schedule within an observation window and grace period.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/calendar.mjs:dueOccurrences",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schedule"
+        ],
+        "properties": {
+          "schedule": {
+            "type": "object"
+          },
+          "options": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "id": "list_calendar_fleet_schedules",
+      "uri": "proc://subactor-calendar/list-fleet-schedules/v1",
+      "description": "Return the frozen, read-only fleet schedule catalog sorted by schedule identifier.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/fleet-catalog.mjs:fleetSchedules",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    {
+      "id": "project_calendar_fleet_horizon",
+      "uri": "proc://subactor-calendar/project-fleet-horizon/v1",
+      "description": "Project upcoming planned fleet occurrences within a time horizon, sorted chronologically.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/fleet-catalog.mjs:upcomingFleetOccurrences",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "withinMs": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "detect_calendar_duplicate_processes",
+      "uri": "proc://subactor-calendar/detect-duplicate-processes/v1",
+      "description": "Detect duplicate schedule identifiers or repository+handler targets across clock owners.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/fleet-catalog.mjs:fleetScheduleDuplicates",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schedules": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
